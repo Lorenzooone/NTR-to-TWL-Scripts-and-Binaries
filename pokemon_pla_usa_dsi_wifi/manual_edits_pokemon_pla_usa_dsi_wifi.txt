@@ -1,0 +1,16 @@
+Here is a list of the manual edits I had to do for Pokémon Platinum USA DSi WiFi to work in TWL mode, to be viewed as an example of what may need to be done:
+
+- ARM7, 0x23800C8 (in ROM at 0x63C32C8): Changed bl 0x238018C to bl 0x2B8018C, so the new ARM7i code is called on DSi
+- ARM9, 0x2000814 (in ROM at 0x4814): Changed bl 0x2000AB0 to bl 0x2800AB0, so the new ARM9i code is called on DSi
+- ARM9, 0x2000B70 (in ROM at 0x4B70): Changed memory region setup to allow full usage of DSi RAM
+- Searched for "2C 00 9F E5 04 00 90 E5 00 00 50 E3 03 00 00 0A 35 FE FF EB" in the ROM and replaced the first 4 bytes of that with "08 80 BD 18" to prevent the memory region from being locked up. Thanks to Mikelan98 for the suggestion
+- EXTRA: Added to the code a bunch of data to replace the header on the ARM7 side checked by the TWL WiFi code "sanity" checks, in order to use the new functionality. It is called by replacing the 0x027FFE00 at ROM 0x63EB50C with its address (0x2B80600 in this case). The call to lock the BIOS at 0x3B0 is also replaced with a nop.
+
+
+
+
+
+
+Note: DIFFERENT ROMS WILL NEED DIFFERENT EDITS. BUT THEY SHOULD BE SMALL, IF ALL GOES WELL.
+Depending on the function "spoofed" of the NTR ARM9 and ARM7, the position of the jump in code_arm7i.bin and code_arm9i.bin may need to be changed. This simple exercise is left to the reader.
+It is hand-written PIC assembly, so it should be easy to move as needed.

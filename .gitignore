@@ -1,0 +1,8 @@
+*.sav
+*.srl
+*.nds
+*.dsi
+DSRomEncryptor/
+ortin/
+ntool/
+__pycache__/
