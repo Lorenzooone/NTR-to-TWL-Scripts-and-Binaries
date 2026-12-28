@@ -1,0 +1,19 @@
+Here is a list of the manual edits I had to do for European Pokémon Mystery Dungeon: Explorers of Sky to work in TWL mode, to be viewed as an example of what may need to be done:
+
+- ARM7, 0x23800C8 (in ROM at 0x28DCC8): Changed bl 0x238018C to bl 0x2B8018C, so the new ARM7i code is called on DSi
+- ARM9, 0x2000814 (in ROM at 0x4814): Changed bl 0x2000AB0 to bl 0x2800AB0, so the new ARM9i code is called on DSi
+- ARM9, 0x2000B70 (in ROM at 0x4B70): Changed memory region setup to allow full usage of DSi RAM
+- Searched for "2C 00 9F E5 04 00 90 E5 00 00 50 E3 03 00 00 0A 29 FE FF EB" in the ROM and replaced the first 4 bytes of that with "08 80 BD 18" to prevent the memory region from being locked up. (Could have changed the 0x0200002B to 0x0200002F as well)
+
+
+
+
+
+
+Note: DIFFERENT ROMS WILL NEED DIFFERENT EDITS. BUT THEY SHOULD BE SMALL, IF ALL GOES WELL.
+Depending on the function "spoofed" of the NTR ARM9 and ARM7, the position of the jump in code_arm7i.bin and code_arm9i.bin may need to be changed. This simple exercise is left to the reader.
+It is hand-written PIC assembly, so it should be easy to move as needed.
+Note 2: If you want to keep the ARM7i and ARM9i TWL BIOS, you need to find the function that calls swi 0x1B (GetPitchTable, bugged on DSi7) and swap it for one of your own that first subtracts 0x46A from r0.
+For ease of use, a default function to replace the one of the game with a more "correct" one is included at 0x250.
+It can be called by changing the nop at 0x3BC into a bl to 0x250. Do note that the bl at 0x3B0 should be converted to a nop if one wants to use the TWL BIOS. An example is included at code_arm7i_pmd_eos_eu_dsi_bios.bin.
+
