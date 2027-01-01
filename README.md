@@ -35,8 +35,9 @@ The binaries were created by hand while using No$GBA during testing, hence the b
 The included ARM7i binary does the following:
 - Initializes REG\_GPIO\_WIFI to a sane default
 - Initializes the "Return to Menu" I2C PM
+- Waits for ARM9i to report that the header was properly set up where the software expects it (comms offset specified at 0x8 in the binary, comms value specified at 0xC in the binary)
 - Sets the BIOS to NTR mode (optional, may be removed based on user needs)
-- Initializes WiFi I2C PM and SCFG_WL, enough for retail launcher to use TWL/NTR WiFi properly (but not enough for TWL WiFi when doing boot from debugger unit emulated memory, though [Simple DS Slot-1 Launcher](https://github.com/Lorenzooone/Simple-DS-Slot-1-Launcher) can be used to account for that when debugging)
+- Initializes WiFi I2C PM and SCFG_WL, enough for the retail launcher to use TWL/NTR WiFi properly
 - Replaces the provided call to SWI 0x1B with the one in the binary (optional, by default off, fixes sound issues when the BIOS is set to TWL mode, the 0xEEEEEEEE at 0x4 in the binary must be replaced with the address that needs to be changed for this to work!!!)
 
 ### ARM9i
@@ -44,4 +45,5 @@ The included ARM7i binary does the following:
 The included ARM9i binary does the following:
 - Sets up the header where NTR binaries expect it (0x27FFE00), if it detects being on a TWL and it doesn't find the header
 - Sets up boot information (chip ID and identifiers) where NTR binaries expect them (0x27FFC00/0x27FF800), if it detects it is missing
+- Reports to ARM7i that the header was properly set up where the software expects it (comms offset specified at 0x8 in the binary, comms value specified at 0xC in the binary)
 - Flushes the cache
